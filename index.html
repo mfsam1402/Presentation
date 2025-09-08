@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonlit Thunder Scene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+        }
+
+        /* Storm clouds */
+        .storm-clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            opacity: 0.6;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 40%),
+                radial-gradient(ellipse at 70% 20%, rgba(255,255,255,0.12) 0%, transparent 35%),
+                radial-gradient(ellipse at 80% 60%, rgba(255,255,255,0.1) 0%, transparent 40%),
+                radial-gradient(ellipse at 30% 70%, rgba(255,255,255,0.13) 0%, transparent 35%);
+            animation: cloud-drift 10s ease-in-out infinite;
+        }
+
+        @keyframes cloud-drift {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        /* Moon with vertical glow animation */
+        .moon-container {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .moon {
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 80px rgba(255,255,255,0.8),
+                        0 0 120px rgba(255,255,255,0.6),
+                        0 0 200px rgba(255,255,255,0.4);
+            animation: moon-dim 3s ease-in-out infinite;
+        }
+
+        @keyframes moon-dim {
+            0%, 100% { opacity: 1; }
+            10%, 12% { opacity: 0.2; }
+            25%, 27% { opacity: 0.3; }
+            40%, 42% { opacity: 0.2; }
+            55%, 57% { opacity: 0.3; }
+            70%, 72% { opacity: 0.2; }
+            85%, 87% { opacity: 0.3; }
+        }
+
+        /* Vertical glow beam animation */
+        .moon-glow-vertical {
+            position: absolute;
+            width: 120px;
+            height: 300vh;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.05) 35%,
+                rgba(255,255,255,0.15) 45%,
+                rgba(255,255,255,0.3) 50%,
+                rgba(255,255,255,0.15) 55%,
+                rgba(255,255,255,0.05) 65%,
+                transparent 100%
+            );
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: glow-vertical 4s ease-in-out infinite;
+            filter: blur(30px);
+        }
+
+        @keyframes glow-vertical {
+            0%, 100% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scaleY(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scaleY(1.2);
+            }
+        }
+
+        /* Lightning bolts - HIGH OPACITY AND FREQUENCY */
+        .lightning-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .lightning {
+            position: absolute;
+            filter: blur(0.5px) brightness(1.5);
+            opacity: 0;
+        }
+
+        /* Main lightning bolt 1 - THICK AND BRIGHT */
+        .lightning1 {
+            left: 30%;
+            top: 5%;
+            width: 5px;
+            height: 600px;
+            background: linear-gradient(to bottom, 
+                transparent 0%,
+                rgba(255,255,255,0.8) 10%,
+                #fff 20%,
+                #fff 30%,
+                rgba(255,255,255,0.9) 40%,
+                #fff 50%,
+                rgba(255,255,255,0.8) 60%,
+                rgba(255,255,255,0.6) 80%,
+                transparent 100%
+            );
+            clip-path: polygon(
+                50% 0%, 40% 15%, 60% 25%, 35% 40%, 
+                55% 50%, 45% 65%, 65% 75%, 50% 100%
+            );
+            animation: strike1 3s ease-in-out infinite;
+            transform: rotate(-5deg);
+            box-shadow: 0 0 20px #fff, 0 0 40px #fff;
+        }
+
+        /* Branch lightning 1 */
+        .lightning1::after {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 40%;
+            width: 100px;
+            height: 200px;
+            background: inherit;
+            transform: rotate(-30deg);
+            opacity: 0.9;
+        }
+
+        @keyframes strike1 {
+            0%, 9%, 13%, 100% { opacity: 0; }
+            10%, 11%, 12% { 
+                opacity: 1;
+                filter: blur(0px) brightness(2);
+            }
+        }
+
+        /* Main lightning bolt 2 - INTENSE */
+        .lightning2 {
+            right: 25%;
+            top: 0%;
+            width: 4px;
+            height: 700px;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.9) 5%,
+                #fff 15%,
+                rgba(255,255,255,0.9) 25%,
+                #fff 35%,
+                rgba(255,255,255,0.8) 50%,
+                #fff 65%,
+                rgba(255,255,255,0.6) 85%,
+                transparent 100%
+            );
+            clip-path: polygon(
+                50% 0%, 45% 10%, 55% 20%, 40% 35%,
+                60% 45%, 35% 60%, 55% 70%, 45% 85%, 50% 100%
+            );
+            animation: strike2 3s ease-in-out infinite;
+            animation-delay: 0.75s;
+            transform: rotate(8deg);
+            box-shadow: 0 0 25px #fff, 0 0 50px #fff;
+        }
+
+        /* Branch lightning 2 */
+        .lightning2::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: 30%;
+            width: 120px;
+            height: 250px;
+            background: inherit;
+            transform: rotate(40deg);
+            opacity: 0.8;
+        }
+
+        @keyframes strike2 {
+            0%, 24%, 28%, 100% { opacity: 0; }
+            25%, 26%, 27% { 
+                opacity: 1;
+                filter: blur(0px) brightness(2);
+            }
+        }
+
+        /* Main lightning bolt 3 - POWERFUL */
+        .lightning3 {
+            left: 60%;
+            top: 10%;
+            width: 6px;
+            height: 550px;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.7) 8%,
+                #fff 18%,
+                rgba(255,255,255,0.8) 30%,
+                #fff 45%,
+                rgba(255,255,255,0.9) 60%,
+                rgba(255,255,255,0.6) 80%,
+                transparent 100%
+            );
+            clip-path: polygon(
+                50% 0%, 55% 12%, 45% 25%, 60% 38%,
+                40% 52%, 58% 65%, 42% 78%, 50% 100%
+            );
+            animation: strike3 3s ease-in-out infinite;
+            animation-delay: 1.5s;
+            transform: rotate(-3deg);
+            box-shadow: 0 0 30px #fff, 0 0 60px #fff;
+        }
+
+        @keyframes strike3 {
+            0%, 39%, 43%, 100% { opacity: 0; }
+            40%, 41%, 42% { 
+                opacity: 1;
+                filter: blur(0px) brightness(2);
+            }
+        }
+
+        /* Additional lightning bolt 4 */
+        .lightning4 {
+            left: 15%;
+            top: 0%;
+            width: 3px;
+            height: 450px;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                #fff 10%,
+                rgba(255,255,255,0.9) 30%,
+                #fff 50%,
+                rgba(255,255,255,0.7) 70%,
+                transparent 100%
+            );
+            clip-path: polygon(
+                50% 0%, 45% 20%, 55% 35%, 40% 50%,
+                60% 65%, 45% 80%, 50% 100%
+            );
+            animation: strike4 3s ease-in-out infinite;
+            animation-delay: 2.25s;
+            transform: rotate(10deg);
+            box-shadow: 0 0 20px #fff;
+        }
+
+        @keyframes strike4 {
+            0%, 54%, 58%, 100% { opacity: 0; }
+            55%, 56%, 57% { 
+                opacity: 0.9;
+                filter: blur(0px) brightness(1.8);
+            }
+        }
+
+        /* Additional lightning bolt 5 */
+        .lightning5 {
+            right: 10%;
+            top: 5%;
+            width: 4px;
+            height: 500px;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.8) 15%,
+                #fff 25%,
+                rgba(255,255,255,0.9) 45%,
+                #fff 60%,
+                rgba(255,255,255,0.5) 80%,
+                transparent 100%
+            );
+            clip-path: polygon(
+                50% 0%, 40% 15%, 60% 30%, 35% 45%,
+                55% 60%, 40% 75%, 50% 100%
+            );
+            animation: strike5 3s ease-in-out infinite;
+            animation-delay: 2.7s;
+            transform: rotate(-8deg);
+            box-shadow: 0 0 25px #fff;
+        }
+
+        @keyframes strike5 {
+            0%, 69%, 73%, 100% { opacity: 0; }
+            70%, 71%, 72% { 
+                opacity: 1;
+                filter: blur(0px) brightness(2);
+            }
+        }
+
+        /* Additional lightning bolt 6 */
+        .lightning6 {
+            left: 45%;
+            top: 0%;
+            width: 5px;
+            height: 650px;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                #fff 5%,
+                rgba(255,255,255,0.8) 20%,
+                #fff 40%,
+                rgba(255,255,255,0.9) 60%,
+                rgba(255,255,255,0.6) 85%,
+                transparent 100%
+            );
+            clip-path: polygon(
+                50% 0%, 55% 10%, 45% 25%, 60% 40%,
+                40% 55%, 55% 70%, 45% 85%, 50% 100%
+            );
+            animation: strike6 3s ease-in-out infinite;
+            animation-delay: 1.8s;
+            transform: rotate(5deg);
+            box-shadow: 0 0 35px #fff, 0 0 70px #fff;
+        }
+
+        @keyframes strike6 {
+            0%, 84%, 88%, 100% { opacity: 0; }
+            85%, 86%, 87% { 
+                opacity: 1;
+                filter: blur(0px) brightness(2.2);
+            }
+        }
+
+        /* Flash overlay effect - MORE INTENSE */
+        .flash-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0);
+            z-index: 14;
+            pointer-events: none;
+            animation: flash-effect 3s ease-in-out infinite;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes flash-effect {
+            0%, 9%, 13%, 24%, 28%, 39%, 43%, 54%, 58%, 69%, 73%, 84%, 88%, 100% { 
+                background: rgba(255,255,255,0);
+            }
+            10%, 11% {
+                background: rgba(255,255,255,0.3);
+            }
+            12% {
+                background: rgba(255,255,255,0.15);
+            }
+            25%, 26% {
+                background: rgba(255,255,255,0.25);
+            }
+            27% {
+                background: rgba(255,255,255,0.12);
+            }
+            40%, 41% {
+                background: rgba(255,255,255,0.28);
+            }
+            42% {
+                background: rgba(255,255,255,0.14);
+            }
+            55%, 56% {
+                background: rgba(255,255,255,0.22);
+            }
+            57% {
+                background: rgba(255,255,255,0.1);
+            }
+            70%, 71% {
+                background: rgba(255,255,255,0.26);
+            }
+            72% {
+                background: rgba(255,255,255,0.13);
+            }
+            85%, 86% {
+                background: rgba(255,255,255,0.32);
+            }
+            87% {
+                background: rgba(255,255,255,0.16);
+            }
+        }
+
+        /* Mountains with moon reflection */
+        .mountains {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 5;
+        }
+
+        .mountain-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Back mountains - darkest */
+        .mountain-back {
+            background: linear-gradient(
+                135deg,
+                transparent 0%,
+                #000 30%,
+                #111 50%,
+                #000 70%,
+                transparent 100%
+            );
+            clip-path: polygon(
+                0% 100%,
+                0% 60%,
+                15% 45%,
+                25% 55%,
+                40% 30%,
+                55% 50%,
+                70% 35%,
+                85% 55%,
+                100% 40%,
+                100% 100%
+            );
+        }
+
+        /* Middle mountains with moonlight */
+        .mountain-mid {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.15) 0%,
+                #000 60%
+            );
+            clip-path: polygon(
+                0% 100%,
+                0% 70%,
+                20% 50%,
+                35% 65%,
+                50% 40%,
+                65% 60%,
+                80% 45%,
+                100% 65%,
+                100% 100%
+            );
+            mix-blend-mode: screen;
+            opacity: 0.7;
+            animation: moonlight-pulse 4s ease-in-out infinite;
+        }
+
+        /* Front mountains with strongest moonlight */
+        .mountain-front {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.25) 0%,
+                rgba(255,255,255,0.05) 30%,
+                #000 70%
+            );
+            clip-path: polygon(
+                0% 100%,
+                0% 80%,
+                25% 60%,
+                45% 75%,
+                60% 55%,
+                75% 70%,
+                90% 60%,
+                100% 75%,
+                100% 100%
+            );
+            mix-blend-mode: screen;
+            animation: moonlight-pulse 4s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes moonlight-pulse {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* Trees silhouettes with moonlight edges */
+        .trees {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            z-index: 8;
+            animation: tree-sway 3s ease-in-out infinite;
+        }
+
+        @keyframes tree-sway {
+            0%, 9%, 13%, 24%, 28%, 39%, 43%, 54%, 58%, 69%, 73%, 84%, 88%, 100% { 
+                transform: skewX(0deg);
+            }
+            10%, 11%, 12% {
+                transform: skewX(1deg);
+            }
+            25%, 26%, 27% {
+                transform: skewX(-0.8deg);
+            }
+            40%, 41%, 42% {
+                transform: skewX(0.9deg);
+            }
+            55%, 56%, 57% {
+                transform: skewX(-0.7deg);
+            }
+            70%, 71%, 72% {
+                transform: skewX(0.8deg);
+            }
+            85%, 86%, 87% {
+                transform: skewX(-1deg);
+            }
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 0;
+            width: 2px;
+            background: #000;
+            transform-origin: bottom center;
+        }
+
+        .tree::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255,255,255,0.2) 0%,
+                transparent 50%
+            );
+            animation: tree-glow 4s ease-in-out infinite;
+        }
+
+        .tree1 {
+            left: 10%;
+            height: 25%;
+            width: 40px;
+            clip-path: polygon(50% 0%, 20% 40%, 30% 40%, 25% 70%, 35% 70%, 32% 100%, 68% 100%, 65% 70%, 75% 70%, 70% 40%, 80% 40%);
+        }
+
+        .tree2 {
+            left: 25%;
+            height: 30%;
+            width: 50px;
+            clip-path: polygon(50% 0%, 15% 45%, 25% 45%, 20% 75%, 30% 75%, 27% 100%, 73% 100%, 70% 75%, 80% 75%, 75% 45%, 85% 45%);
+        }
+
+        .tree3 {
+            left: 40%;
+            height: 20%;
+            width: 35px;
+            clip-path: polygon(50% 0%, 25% 35%, 35% 35%, 30% 65%, 40% 65%, 37% 100%, 63% 100%, 60% 65%, 70% 65%, 65% 35%, 75% 35%);
+        }
+
+        .tree4 {
+            left: 60%;
+            height: 28%;
+            width: 45px;
+            clip-path: polygon(50% 0%, 18% 40%, 28% 40%, 23% 70%, 33% 70%, 30% 100%, 70% 100%, 67% 70%, 77% 70%, 72% 40%, 82% 40%);
+        }
+
+        .tree5 {
+            left: 75%;
+            height: 22%;
+            width: 38px;
+            clip-path: polygon(50% 0%, 22% 38%, 32% 38%, 27% 68%, 37% 68%, 34% 100%, 66% 100%, 63% 68%, 73% 68%, 68% 38%, 78% 38%);
+        }
+
+        .tree6 {
+            left: 90%;
+            height: 26%;
+            width: 42px;
+            clip-path: polygon(50% 0%, 20% 42%, 30% 42%, 25% 72%, 35% 72%, 32% 100%, 68% 100%, 65% 72%, 75% 72%, 70% 42%, 80% 42%);
+        }
+
+        @keyframes tree-glow {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Moon reflection on water/ground */
+        .reflection {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.02) 50%,
+                rgba(255,255,255,0.05) 100%
+            );
+            z-index: 6;
+            animation: reflection-shimmer 3s ease-in-out infinite;
+        }
+
+        .reflection::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.1) 50%,
+                rgba(255,255,255,0.2) 100%
+            );
+            filter: blur(40px);
+            animation: reflection-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes reflection-shimmer {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            10%, 12%, 25%, 27%, 40%, 42%, 55%, 57%, 70%, 72%, 85%, 87% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes reflection-glow {
+            0%, 100% {
+                opacity: 0.4;
+                transform: translateX(-50%) scaleX(0.8);
+            }
+            10%, 12%, 25%, 27%, 40%, 42%, 55%, 57%, 70%, 72%, 85%, 87% {
+                opacity: 1;
+                transform: translateX(-50%) scaleX(2);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateX(-50%) scaleX(1.2);
+            }
+        }
+
+        /* Light rays from moon */
+        .light-rays {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            z-index: 2;
+        }
+
+        .ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 1px;
+            height: 800px;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255,255,255,0.05) 45%,
+                rgba(255,255,255,0.1) 50%,
+                rgba(255,255,255,0.05) 55%,
+                transparent 100%
+            );
+            transform-origin: center;
+            animation: ray-pulse 3s ease-in-out infinite;
+        }
+
+        .ray1 { transform: translate(-50%, -50%) rotate(0deg); }
+        .ray2 { transform: translate(-50%, -50%) rotate(30deg); opacity: 0.5; }
+        .ray3 { transform: translate(-50%, -50%) rotate(60deg); opacity: 0.3; }
+        .ray4 { transform: translate(-50%, -50%) rotate(90deg); opacity: 0.4; }
+        .ray5 { transform: translate(-50%, -50%) rotate(120deg); opacity: 0.3; }
+        .ray6 { transform: translate(-50%, -50%) rotate(150deg); opacity: 0.5; }
+
+        @keyframes ray-pulse {
+            0%, 100% {
+                opacity: 0.1;
+            }
+            10%, 12%, 25%, 27%, 40%, 42%, 55%, 57%, 70%, 72%, 85%, 87% {
+                opacity: 0.02;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Storm clouds -->
+        <div class="storm-clouds"></div>
+
+        <!-- Light rays -->
+        <div class="light-rays">
+            <div class="ray ray1"></div>
+            <div class="ray ray2"></div>
+            <div class="ray ray3"></div>
+            <div class="ray ray4"></div>
+            <div class="ray ray5"></div>
+            <div class="ray ray6"></div>
+        </div>
+
+        <!-- Moon with vertical glow -->
+        <div class="moon-container">
+            <div class="moon-glow-vertical"></div>
+            <div class="moon"></div>
+        </div>
+
+        <!-- Lightning bolts -->
+        <div class="lightning-container">
+            <div class="lightning lightning1"></div>
+            <div class="lightning lightning2"></div>
+            <div class="lightning lightning3"></div>
+            <div class="lightning lightning4"></div>
+            <div class="lightning lightning5"></div>
+            <div class="lightning lightning6"></div>
+        </div>
+
+        <!-- Flash overlay -->
+        <div class="flash-overlay"></div>
+
+        <!-- Mountains -->
+        <div class="mountains">
+            <div class="mountain-layer mountain-back"></div>
+            <div class="mountain-layer mountain-mid"></div>
+            <div class="mountain-layer mountain-front"></div>
+        </div>
+
+        <!-- Trees -->
+        <div class="trees">
+            <div class="tree tree1"></div>
+            <div class="tree tree2"></div>
+            <div class="tree tree3"></div>
+            <div class="tree tree4"></div>
+            <div class="tree tree5"></div>
+            <div class="tree tree6"></div>
+        </div>
+
+        <!-- Cat Shadow Animation -->
+        <div style="
+            position: absolute;
+            bottom: 38%;
+            left: -50px;
+            width: 30px;
+            height: 20px;
+            z-index: 7;
+            animation: catWalk 20s linear infinite;
+        ">
+            <div style="
+                width: 100%;
+                height: 100%;
+                background: #000;
+                position: relative;
+                animation: catBounce 0.6s ease-in-out infinite;
+            ">
+                <!-- Cat body -->
+                <div style="
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 20px;
+                    height: 10px;
+                    background: #000;
+                    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+                "></div>
+                <!-- Cat head -->
+                <div style="
+                    position: absolute;
+                    bottom: 5px;
+                    right: 0;
+                    width: 10px;
+                    height: 10px;
+                    background: #000;
+                    border-radius: 50%;
+                "></div>
+                <!-- Cat tail -->
+                <div style="
+                    position: absolute;
+                    bottom: 5px;
+                    left: -8px;
+                    width: 15px;
+                    height: 3px;
+                    background: #000;
+                    border-radius: 50%;
+                    transform-origin: right center;
+                    animation: tailSwish 2s ease-in-out infinite;
+                "></div>
+                <!-- Cat ears -->
+                <div style="
+                    position: absolute;
+                    bottom: 12px;
+                    right: 2px;
+                    width: 0;
+                    height: 0;
+                    border-left: 3px solid transparent;
+                    border-right: 3px solid transparent;
+                    border-bottom: 4px solid #000;
+                "></div>
+                <div style="
+                    position: absolute;
+                    bottom: 12px;
+                    right: 7px;
+                    width: 0;
+                    height: 0;
+                    border-left: 3px solid transparent;
+                    border-right: 3px solid transparent;
+                    border-bottom: 4px solid #000;
+                "></div>
+            </div>
+        </div>
+
+        <style>
+            @keyframes catWalk {
+                0% {
+                    left: -50px;
+                    transform: scaleX(1);
+                }
+                45% {
+                    left: 100%;
+                    transform: scaleX(1);
+                }
+                50% {
+                    left: 100%;
+                    transform: scaleX(-1);
+                }
+                52% {
+                    left: 100%;
+                    transform: scaleX(-1) translateY(-5px);
+                }
+                54% {
+                    left: 100%;
+                    transform: scaleX(-1) translateY(0);
+                }
+                95% {
+                    left: -50px;
+                    transform: scaleX(-1);
+                }
+                100% {
+                    left: -50px;
+                    transform: scaleX(1);
+                }
+            }
+
+            @keyframes catBounce {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+                25% {
+                    transform: translateY(-2px) scaleX(1.1);
+                }
+                50% {
+                    transform: translateY(0);
+                }
+                75% {
+                    transform: translateY(-2px) scaleX(1.1);
+                }
+            }
+
+            @keyframes tailSwish {
+                0%, 100% {
+                    transform: rotate(-10deg);
+                }
+                25% {
+                    transform: rotate(20deg);
+                }
+                50% {
+                    transform: rotate(-15deg);
+                }
+                75% {
+                    transform: rotate(15deg);
+                }
+            }
+
+            @keyframes buttonShimmer {
+                0% { left: -100%; }
+                50%, 100% { left: 100%; }
+            }
+        </style>
+
+        <!-- Moon reflection -->
+        <div class="reflection"></div>
+    </div>
+
+    <!-- Presentation Overlay - TRANSPARENT WITH CYCLING -->
+    <div class="presentation-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 50; pointer-events: none;">
+        <!-- Title at CENTER -->
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+            <h1 style="color: #fff; font-size: 36px; letter-spacing: 0.4em; font-family: 'Share Tech Mono', monospace; text-shadow: 0 0 15px rgba(0,0,0,0.9), 0 0 30px rgba(255,255,255,0.6), 0 0 50px rgba(255,255,255,0.3); opacity: 0.95; font-weight: bold;">AI RAIL DETECTION SYSTEM</h1>
+            <div style="color: #fff; font-size: 14px; letter-spacing: 0.25em; font-family: 'Share Tech Mono', monospace; margin-top: 10px; opacity: 0.8; text-shadow: 0 0 10px rgba(0,0,0,0.8), 0 0 20px rgba(255,255,255,0.4);">©2025 MEDIAPERFORMANCE</div>
+        </div>
+
+        <!-- Name Display Area - Bottom -->
+        <div id="nameDisplay" style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); text-align: center; background: rgba(0,0,0,0.6); padding: 20px 40px; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px);">
+            <div id="nameRole" style="color: rgba(255,255,255,0.7); font-size: 12px; letter-spacing: 0.2em; font-family: 'Share Tech Mono', monospace; margin-bottom: 8px;">PROJECT DIRECTOR</div>
+            <div id="nameText" style="color: #fff; font-size: 20px; letter-spacing: 0.15em; font-family: 'Share Tech Mono', monospace; text-shadow: 0 0 10px rgba(255,255,255,0.5);">ARNAUD QUIRIN</div>
+            <div id="nameTitle" style="color: rgba(255,255,255,0.7); font-size: 12px; letter-spacing: 0.15em; font-family: 'Share Tech Mono', monospace; margin-top: 8px;">LEAD DATA SCIENTIST</div>
+        </div>
+
+        <!-- Navigation dots -->
+        <div style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; pointer-events: auto;">
+            <span class="nav-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: 1; cursor: pointer;" onclick="showName(0)"></span>
+            <span class="nav-dot" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer;" onclick="showName(1)"></span>
+            <span class="nav-dot" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer;" onclick="showName(2)"></span>
+            <span class="nav-dot" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer;" onclick="showName(3)"></span>
+            <span class="nav-dot" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer;" onclick="showName(4)"></span>
+            <span class="nav-dot" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer;" onclick="showName(5)"></span>
+            <span class="nav-dot" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer;" onclick="showName(6)"></span>
+        </div>
+
+        <!-- Action Button - Subtle and Atmospheric -->
+        <a href="https://gamma.app/docs/Solution-dIntelligence-Artificielle-pour-lAnalyse-des-Rayons-en-M-nzqjpxff40np9je?mode=doc" target="_blank" style="position: absolute; bottom: 30px; right: 40px; pointer-events: auto; text-decoration: none;">
+            <div style="
+                background: rgba(0,0,0,0.5);
+                border: 1px solid rgba(255,255,255,0.2);
+                padding: 12px 24px;
+                font-family: 'Share Tech Mono', monospace;
+                font-size: 12px;
+                letter-spacing: 0.2em;
+                color: rgba(255,255,255,0.7);
+                cursor: pointer;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(5px);
+                position: relative;
+                overflow: hidden;
+            " 
+            onmouseover="this.style.borderColor='rgba(255,255,255,0.5)'; this.style.color='#fff'; this.style.boxShadow='0 0 20px rgba(255,255,255,0.2)'"
+            onmouseout="this.style.borderColor='rgba(255,255,255,0.2)'; this.style.color='rgba(255,255,255,0.7)'; this.style.boxShadow='none'">
+                <span style="position: relative; z-index: 2;">VIEW PROJECT ▸</span>
+                <div style="
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+                    animation: buttonShimmer 3s ease-in-out infinite;
+                "></div>
+            </div>
+        </a>
+
+        <style>
+            @keyframes buttonShimmer {
+                0% { left: -100%; }
+                50%, 100% { left: 100%; }
+            }
+        </style>
+    </div>
+
+    <script>
+        const names = [
+            { role: "PROJECT DIRECTOR", name: "ARNAUD QUIRIN", title: "LEAD DATA SCIENTIST" },
+            { role: "DEVELOPER", name: "SAMEER MOHAMMAD", title: "COMPUTER VISION ENGINEER" },
+            { role: "CSR DIRECTOR", name: "MARION CAILLARD-DUC", title: "" },
+            { role: "DIRECTOR OF OPERATIONS", name: "JEAN-GUILLAUME CORALLO", title: "" },
+            { role: "CHIEF DATA OFFICER", name: "JIMI FONTAINE", title: "" },
+            { role: "PRODUCT DEVELOPMENT MANAGER", name: "CAROLE PERRIN", title: "MKTG" },
+            { role: "CLIENT PROJECTS MANAGER", name: "CLAIRE POTIEZ", title: "DOP" }
+        ];
+
+        let currentIndex = 0;
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function showName(index) {
+            currentIndex = index;
+            document.getElementById('nameRole').textContent = names[index].role;
+            document.getElementById('nameText').textContent = names[index].name;
+            document.getElementById('nameTitle').textContent = names[index].title;
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.style.background = i === index ? '#fff' : 'rgba(255,255,255,0.3)';
+                dot.style.opacity = i === index ? '1' : '0.5';
+            });
+        }
+
+        // Auto-cycle through names every 3 seconds
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % names.length;
+            showName(currentIndex);
+        }, 3000);
+    </script>
+    </div>
+</body>
+</html>
